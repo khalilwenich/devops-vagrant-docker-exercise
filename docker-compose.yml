@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  web:
+    image: nginx:latest
+    container_name: devops-nginx
+    ports:
+      - "8081:80"    # hôte 8081 → conteneur 80
+      - "8444:443"   # hôte 8444 → conteneur 443
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./ssl:/etc/ssl:ro
+    restart: always
